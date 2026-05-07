@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Green Valley School</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* ===============================
+       GENERAL STYLING
+    ================================== */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#f5f9ff;
+      color:#222;
+      line-height:1.6;
+    }
+
+    /* ===============================
+       HEADER
+    ================================== */
+    header{
+      background:linear-gradient(90deg,#0b4f9c,#1d75d1);
+      color:white;
+      padding:18px 40px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:600;
+      letter-spacing:1px;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:25px;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      font-size:16px;
+      transition:0.3s;
+      padding-bottom:4px;
+    }
+
+    nav ul li a:hover{
+      border-bottom:2px solid #fff;
+    }
+
+    /* ===============================
+       HOME SECTION
+    ================================== */
+    .home{
+      min-height:90vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:40px 20px;
+      background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');
+      background-size:cover;
+      background-position:center;
+      color:white;
+    }
+
+    .home-content{
+      max-width:700px;
+    }
+
+    .home h1{
+      font-size:50px;
+      margin-bottom:15px;
+    }
+
+    .home p{
+      font-size:18px;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      padding:12px 24px;
+      border:none;
+      background:#ffcc00;
+      color:black;
+      font-weight:bold;
+      border-radius:30px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:#ffd633;
+    }
+
+    /* ===============================
+       SECTION COMMON STYLE
+    ================================== */
+    section{
+      padding:70px 20px;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:35px;
+      margin-bottom:20px;
+      color:#0b4f9c;
+    }
+
+    .section-text{
+      text-align:center;
+      max-width:850px;
+      margin:auto;
+      font-size:17px;
+    }
+
+    /* ===============================
+       COURSES SECTION
+    ================================== */
+    .courses-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:25px;
+      margin-top:40px;
+    }
+
+    .course-box{
+      background:white;
+      padding:25px;
+      border-radius:15px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .course-box:hover{
+      transform:translateY(-8px);
+    }
+
+    .course-box h3{
+      color:#0b4f9c;
+      margin-bottom:10px;
+    }
+
+    /* ===============================
+       CONTACT SECTION
+    ================================== */
+    .contact{
+      background:#eaf3ff;
+    }
+
+    form{
+      max-width:550px;
+      margin:auto;
+      margin-top:30px;
+    }
+
+    input,textarea{
+      width:100%;
+      padding:14px;
+      margin:12px 0;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:15px;
+    }
+
+    textarea{
+      resize:none;
+    }
+
+    form button{
+      width:100%;
+      padding:14px;
+      border:none;
+      background:#0b4f9c;
+      color:white;
+      border-radius:8px;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    form button:hover{
+      background:#08366b;
+    }
+
+    /* ===============================
+       FOOTER
+    ================================== */
+    footer{
+      background:#0b4f9c;
+      color:white;
+      text-align:center;
+      padding:18px;
+      font-size:14px;
+    }
+
+    /* ===============================
+       RESPONSIVE DESIGN
+    ================================== */
+    @media(max-width:768px){
+
+      header{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      nav ul{
+        flex-direction:column;
+        gap:10px;
+        margin-top:15px;
+      }
+
+      .home h1{
+        font-size:36px;
+      }
+
+      .section-title{
+        font-size:28px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===============================
+       HEADER
+  ================================== -->
+  <header>
+
+    <div class="logo">Green Valley School</div>
+
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <!-- ===============================
+       HOME SECTION
+  ================================== -->
+  <section class="home" id="home">
+
+    <div class="home-content">
+
+      <h1>Learning Today For A Better Tomorrow</h1>
+
+      <p>
+        Welcome to Green Valley School where students gain knowledge,
+        creativity, confidence, and leadership skills.
+      </p>
+
+      <button class="btn" onclick="showMessage()">
+        Explore More
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ===============================
+       ABOUT SECTION
+  ================================== -->
+  <section id="about">
+
+    <h2 class="section-title">About Our School</h2>
+
+    <p class="section-text">
+      Green Valley School focuses on quality education, student growth,
+      discipline, and modern learning methods. Our mission is to help
+      every student achieve success in academics and life.
+    </p>
+
+  </section>
+
+  <!-- ===============================
+       COURSES SECTION
+  ================================== -->
+  <section id="courses">
+
+    <h2 class="section-title">Popular Courses</h2>
+
+    <div class="courses-container">
+
+      <div class="course-box">
+        <h3>Science</h3>
+        <p>
+          Learn Physics, Chemistry, and Biology with practical understanding.
+        </p>
+      </div>
+
+      <div class="course-box">
+        <h3>Computer Applications</h3>
+        <p>
+          Learn programming, website development, and computer fundamentals.
+        </p>
+      </div>
+
+      <div class="course-box">
+        <h3>Mathematics</h3>
+        <p>
+          Improve analytical thinking and problem-solving skills.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ===============================
+       CONTACT SECTION
+  ================================== -->
+  <section class="contact" id="contact">
+
+    <h2 class="section-title">Contact Us</h2>
+
+    <form id="contactForm">
+
+      <input type="text" id="name" placeholder="Enter Your Name">
+
+      <input type="email" id="email" placeholder="Enter Your Email">
+
+      <textarea id="message" rows="5" placeholder="Enter Your Message"></textarea>
+
+      <button type="submit">Submit</button>
+
+    </form>
+
+  </section>
+
+  <!-- ===============================
+       FOOTER
+  ================================== -->
+  <footer>
+    <p>© 2026 Green Valley School | Designed For School Project</p>
+  </footer>
+
+  <!-- ===============================
+       JAVASCRIPT
+  ================================== -->
+  <script>
+
+    // ==================================
+    // WELCOME BUTTON FUNCTION
+    // ==================================
+    function showMessage(){
+      alert("Welcome to Green Valley School!");
+    }
+
+    // ==================================
+    // FORM VALIDATION
+    // ==================================
+
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function(event){
+
+      event.preventDefault();
+
+      let name = document.getElementById("name").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let message = document.getElementById("message").value.trim();
+
+      // Email validation pattern
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      // Empty field validation
+      if(name === "" || email === "" || message === ""){
+        alert("Please fill all the fields.");
+        return;
+      }
+
+      // Email validation
+      if(!email.match(emailPattern)){
+        alert("Please enter a valid email.");
+        return;
+      }
+
+      // Success message
+      alert("Message submitted successfully!");
+
+      // Reset form
+      form.reset();
+
+    });
+
+  </script>
+
+</body>
+</html>
